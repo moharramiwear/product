@@ -1,0 +1,2 @@
+# آدرس سایت فروشگاه — ربات همین را با دستور /site نمایش می‌دهد
+https://moharramiwear.github.io/product/

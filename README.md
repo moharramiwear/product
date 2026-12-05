@@ -15,6 +15,10 @@
 
 ## ⚡ خلاصه راه‌اندازی
 
+> 🔗 **ریپو:** [github.com/moharramiwear/product](https://github.com/moharramiwear/product)
+> 🌐 **سایت (بعد از فعال‌سازی Pages):** https://moharramiwear.github.io/product/
+> ✅ مراحل ۱ و ۳ و ۴ و ۵ **از قبل انجام شده** — فقط قدم ۲ (فعال‌سازی Pages) مانده!
+
 1. ریپوی عمومی `product` (که از قبل دارید) را استفاده کنید و همه فایل‌ها را آپلود کنید
 2. `Settings ← Pages` را فعال کنید (branch: main / root)
 3. دو Secret بسازید: `BOT_TOKEN` و `SITE_URL`

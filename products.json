@@ -1,0 +1,473 @@
+[
+ {
+  "id": 1,
+  "cat": "manteau",
+  "name": "مانتو ترند کتی آستین‌بلند رنگ قهوه‌ای",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/04d386e773a3.jpg",
+  "price": 890000,
+  "old": 1150000,
+  "colors": [
+   "قهوه‌ای"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "desc": "مانتو ترند کتی با فیت آزاد و آستین‌بلند؛ مدل سال با پارچه ضد چروک و آستین مهره‌ای. راحت، شیک و مناسب استفاده روزمره.",
+  "fabric": "کرپ ضد چروک",
+  "amazing": true
+ },
+ {
+  "id": 2,
+  "cat": "manteau",
+  "name": "مانتو بسته طرح ماهان رنگ طوسی",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7663351d0a07.jpg",
+  "price": 1250000,
+  "old": 1580000,
+  "colors": [
+   "طوسی"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "مانتو بسته طرح ماهان با فرم‌دهی فوق‌العاده و پارچه گلدوزی‌شده؛ رسمی و مجلسی برای مهمانی و محیط کار.",
+  "fabric": "شیمر گلدوزی",
+  "amazing": false
+ },
+ {
+  "id": 3,
+  "cat": "manteau",
+  "name": "مانتو کت‌دامنی راشل کرم",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/02cb51c6040c.jpeg",
+  "price": 980000,
+  "old": 1240000,
+  "colors": [
+   "کرم"
+  ],
+  "sizes": [
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "desc": "مانتو کت‌دامنی راشل با یقه انگلیسی و دامن پلیسه؛ ترکیب کت و دامن در یک پوشش، انتخاب اول خانم‌های شیک‌پوش.",
+  "fabric": "کرپ مازراتی",
+  "amazing": false
+ },
+ {
+  "id": 4,
+  "cat": "manteau",
+  "name": "مانتو جلوباز کتی رنگ طوسی دودی",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2546cdafb7b4.jpg",
+  "price": 760000,
+  "old": 990000,
+  "colors": [
+   "دودی"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "مانتو جلوباز کتی با دو جیب کاربردی و کمربند پارچه‌ای؛ اسپرت و روزمره با قیمت عمده‌ی مناسب مغازه‌دارها.",
+  "fabric": "لیموژی",
+  "amazing": true
+ },
+ {
+  "id": 5,
+  "cat": "manteau",
+  "name": "مانتو قرمز مجلسی طرح رویال",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/62cb53e2f098.jpeg",
+  "price": 1150000,
+  "old": 1490000,
+  "colors": [
+   "قرمز"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "مانتو مجلسی طرح رویال با رنگ قرمز پررنگ و پارچه‌ی پرفرق؛ درخشش خاصی برای مراسم و مهمانی‌ها.",
+  "fabric": "ترم مازراتی",
+  "amazing": false
+ },
+ {
+  "id": 6,
+  "cat": "manteau",
+  "name": "مانتو آستین‌کوتاه قهوه‌ای کلاسیک",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5d0a508f334a.jpg",
+  "price": 680000,
+  "old": 890000,
+  "colors": [
+   "قهوه‌ای"
+  ],
+  "sizes": [
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "مانتو آستین‌کوتاه کلاسیک با رنگ قهوه‌ای گرم؛ سبک‌ترین انتخاب برای فصل‌های گرم و ست‌کردن با تونیک.",
+  "fabric": "کرپ سبک",
+  "amazing": false
+ },
+ {
+  "id": "7",
+  "cat": "manteau",
+  "name": "مانتو آبی سلطنتی طرح ونیز",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/73c5c329b874.jpeg",
+  "price": 1090000,
+  "old": 1390000,
+  "colors": [
+   "آبی"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "مانتو طرح ونیز با رنگ آبی سلطنتی و دوخت دقیق؛ فرم ایستا و ابری که اندام را مرتب نشان می‌دهد.",
+  "fabric": "کرپ حریر",
+  "amazing": false
+ },
+ {
+  "id": 8,
+  "cat": "manteau",
+  "name": "مانتو آبی ملانژ دکمه‌دار",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c855d735bc98.jpeg",
+  "price": 820000,
+  "old": 1050000,
+  "colors": [
+   "آبی ملانژ"
+  ],
+  "sizes": [
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "desc": "مانتو ملانژ با دکمه‌های مخفی و یقه هفت؛ ظاهر مینیمال و همه‌کاره برای همه‌ی سلیقه‌ها.",
+  "fabric": "ملانژ ضخیم",
+  "amazing": false
+ },
+ {
+  "id": 9,
+  "cat": "shalwar",
+  "name": "شلوار سورن مدل بگ (پاچه‌لبه‌ای)",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/07a6e4bd1977.jpg",
+  "price": 420000,
+  "old": 550000,
+  "colors": [
+   "قهوه‌ای"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "شلوار بگ سورن با پاچه‌ی لبه‌ای و کمر کش‌دار؛ راحت‌ترین شلوار فصل که با هر مانتویی ست می‌شود.",
+  "fabric": "اسپان بگ",
+  "amazing": true
+ },
+ {
+  "id": 10,
+  "cat": "shalwar",
+  "name": "شلوار مدل فرم مدل سارا",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c06ecd6089de.jpg",
+  "price": 385000,
+  "old": 490000,
+  "colors": [
+   "کرم"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "شلوار فرم با خط اتوی ثابت و فرم‌دهی بی‌نقص؛ رسمی و مرتب برای ست اداری و روزمره.",
+  "fabric": "مخمل کبریتی",
+  "amazing": false
+ },
+ {
+  "id": 11,
+  "cat": "shalwar",
+  "name": "شلوار پارچه‌ای مدل نیکی رنگ کرم",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9c5eb91bfb8e.jpg",
+  "price": 445000,
+  "old": 580000,
+  "colors": [
+   "کرم"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "desc": "شلوار پارچه‌ای نیکی با پاچه‌ی مدادی و کیفیت دوخت بالا؛ پرفروش‌ترین مدل عمده بازار.",
+  "fabric": "کبریت ساتن",
+  "amazing": false
+ },
+ {
+  "id": 12,
+  "cat": "shalwar",
+  "name": "شلوار پارچه‌ای پاچه‌لبه‌ای رنگ کرم",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4d363779b39e.jpg",
+  "price": 390000,
+  "old": 520000,
+  "colors": [
+   "کرم"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "شلوار پاچه‌ی لبه‌ای با پارچه‌ی نخ پنبه‌ای؛ خنک و سبک برای فصل گرما.",
+  "fabric": "نخ پنبه",
+  "amazing": true
+ },
+ {
+  "id": 13,
+  "cat": "blouse",
+  "name": "بلوز آستین‌بلند طرح تالار",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a4e933ac13ad.jpg",
+  "price": 320000,
+  "old": 420000,
+  "colors": [
+   "صورتی"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "بلوز آستین‌بلند تالار با یقه‌ی هفت و پارچه‌ی لطیف؛ زیر مانتو و تنها، هر دو کاربرد دارد.",
+  "fabric": "گریت لنین",
+  "amazing": false
+ },
+ {
+  "id": 14,
+  "cat": "blouse",
+  "name": "بلوز زیپ‌دار طرح فروغ",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6145af9d0bcd.jpg",
+  "price": 350000,
+  "old": 460000,
+  "colors": [
+   "کرم"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "بلوز زیپ‌دار فروغ با طرح ساده و زیپ مخفی؛ فرم آزاد و انعطاف بالا.",
+  "fabric": "کرپ اسپان",
+  "amazing": true
+ },
+ {
+  "id": 15,
+  "cat": "blouse",
+  "name": "بلوز طرح لاله‌زار رنگ طوسی",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1e46d7662a92.jpg",
+  "price": 295000,
+  "old": 390000,
+  "colors": [
+   "طوسی"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "desc": "بلوز لاله‌زار با آستین گشاد و مچ جمع؛ مدل محبوب دخترانه با رنگ‌بندی متنوع.",
+  "fabric": "ابریشم مصنوعی",
+  "amazing": false
+ },
+ {
+  "id": 16,
+  "cat": "blouse",
+  "name": "تونیک بلند پارچه‌ای مدل ایوا",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7913c561705a.jpg",
+  "price": 460000,
+  "old": 620000,
+  "colors": [
+   "طوسی"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "تونیک بلند ایوا با دو جیب مخفی و برش ریزش‌دار؛ بلندتر از بلوز و کوتاه‌تر از مانتو، همان چیزی که برای ست نیاز دارید.",
+  "fabric": "لنین کلاسیک",
+  "amazing": false
+ },
+ {
+  "id": 17,
+  "cat": "blouse",
+  "name": "بلوز کرپ آستین‌بلند ساده",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a4ee95c72e96.jpg",
+  "price": 275000,
+  "old": 360000,
+  "colors": [
+   "قهوه‌ای"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "بلوز کرپ ساده با رنگ‌بندی متنوع؛ اقتصادی‌ترین انتخاب عمده برای مغازه‌های پوشاک.",
+  "fabric": "کرپ ساده",
+  "amazing": true
+ },
+ {
+  "id": 18,
+  "cat": "hijab",
+  "name": "شال کرم طرح‌دار تراکم‌بالا",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/079445807492.jpg",
+  "price": 145000,
+  "old": 195000,
+  "colors": [
+   "کرم"
+  ],
+  "sizes": [
+   "یک‌سایز"
+  ],
+  "desc": "شال کرم با طرح لطیف و تراکم بالای الیاف؛ لیز نمی‌خورد و فرم خود را حفظ می‌کند.",
+  "fabric": "ماهوت تراکم‌بالا",
+  "amazing": false
+ },
+ {
+  "id": 19,
+  "cat": "hijab",
+  "name": "شال ترک طرح‌دار مدل سارینا",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b76ec2122de6.jpg",
+  "price": 165000,
+  "old": 220000,
+  "colors": [
+   "مشکی"
+  ],
+  "sizes": [
+   "یک‌سایز"
+  ],
+  "desc": "شال ترک سارینا با طرح اختصاصی و لبه‌های دوخته؛ رنگ مشکی همیشه‌فروش بازار.",
+  "fabric": "ترک طرح‌دار",
+  "amazing": true
+ },
+ {
+  "id": 20,
+  "cat": "hijab",
+  "name": "محرابه‌ی زیپ‌دار ساده مشکی",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/22a84856abe6.jpg",
+  "price": 185000,
+  "old": 245000,
+  "colors": [
+   "مشکی"
+  ],
+  "sizes": [
+   "یک‌سایز"
+  ],
+  "desc": "محرابه‌ی زیپ‌دار با پارچه‌ی ساده و زیپ باکیفیت؛ سریع و راحت برای استفاده روزمره.",
+  "fabric": "ماهوت",
+  "amazing": false
+ },
+ {
+  "id": 21,
+  "cat": "hijab",
+  "name": "بند شال طرح پاییزی",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7372d6916e10.jpg",
+  "price": 95000,
+  "old": 130000,
+  "colors": [
+   "کرم"
+  ],
+  "sizes": [
+   "یک‌سایز"
+  ],
+  "desc": "بند شال با طرح پاییزی و پارچه‌ی نرم؛ مکمل ست‌های شال و مقنعه.",
+  "fabric": "ابریشم مصنوعی",
+  "amazing": false
+ },
+ {
+  "id": 22,
+  "cat": "skirt",
+  "name": "دامن کلوش ساده رنگ طوسی",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7ec699953d25.jpg",
+  "price": 340000,
+  "old": 450000,
+  "colors": [
+   "طوسی"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "دامن کلوش ساده با چین‌های ریز و کش کمر؛ ریزش زیبا و پوشش کامل.",
+  "fabric": "کرپ ساده",
+  "amazing": false
+ },
+ {
+  "id": 23,
+  "cat": "skirt",
+  "name": "دامن کلوش رنگ زرشکی طرح‌دار",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/79f8e07aa972.jpg",
+  "price": 365000,
+  "old": 480000,
+  "colors": [
+   "زرشکی"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "desc": "دامن کلوش زرشکی با طرح ریز و رنگ ثابت؛ رنگ فصل که در هر سلیقه‌ای جا دارد.",
+  "fabric": "کرپ طرح‌دار",
+  "amazing": true
+ },
+ {
+  "id": 24,
+  "cat": "skirt",
+  "name": "دامن پارچه‌ای پاچه‌لبه‌ای کرم",
+  "img": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f4f8c2a6f5a8.jpg",
+  "price": 355000,
+  "old": 470000,
+  "colors": [
+   "کرم"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "desc": "دامن پاچه‌ی لبه‌ای با کمر کش‌دار و پارچه‌ی نخ؛ خنک‌ترین دامن تابستانی.",
+  "fabric": "نخ پنبه",
+  "amazing": false
+ }
+]

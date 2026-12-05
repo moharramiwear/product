@@ -1,1 +1,72 @@
-test
+name: Telegram Bot — Poll & Deploy
+
+# ربات هر ۵ دقیقه اجرا می‌شود؛ پیام‌های رسیده را پردازش می‌کند،
+# تغییرات محصولات را commit می‌کند و سایت (GitHub Pages) خودکار به‌روز می‌شود.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # هر ۵ دقیقه
+  workflow_dispatch: {}      # اجرای دستی از تب Actions
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: telegram-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6      # با concurrency گروهی، اجرای بعدی در صف می‌ماند
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run bot (poll window ~2.5 min)
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          BOT_ONCE: '1'
+          BOT_ROUNDS: '5'   # ۵ دور × ~۲۵ ثانیه long-poll ≈ ۲ دقیقه گوش دادن به پیام‌ها
+        run: python bot/bot.py
+
+      - name: Commit & Push changes
+        run: |
+          git config user.name  "Maharamiwear Bot"
+          git config user.email "bot@mahramiwear.local"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "تغییری نبود؛ پوش نمی‌شود."
+          else
+            git commit -m "shop: update products via telegram bot [skip ci]"
+            git push
+          fi
+
+      # ─── پشتیبان: اگر Pages از تنظیمات فعال نشده باشد، این بخش سایت را بالا می‌آورد ───
+      - name: Enable Pages (backup — only if not yet enabled)
+        id: pages_check
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api "repos/moharramiwear/product/pages" > /dev/null 2>&1; then
+            echo "Pages از قبل فعال است."
+          else
+            echo "Pages فعال نیست — فعال می‌کنیم..."
+            gh api -X POST "repos/moharramiwear/product/pages" -f "source[branch]=main" -f "source[path]=/" || true
+          fi
+
+      - name: Wait for Pages build (first time only)
+        if: steps.pages_check.outcome == 'success'
+        run: sleep 30

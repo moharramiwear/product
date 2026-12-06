@@ -469,5 +469,22 @@
   "desc": "دامن پاچه‌ی لبه‌ای با کمر کش‌دار و پارچه‌ی نخ؛ خنک‌ترین دامن تابستانی.",
   "fabric": "نخ پنبه",
   "amazing": false
+ },
+ {
+  "id": 25,
+  "cat": "manteau",
+  "name": "تست_۱",
+  "img": "images/p25.jpg",
+  "price": 10000000,
+  "old": 0,
+  "colors": [
+   "قرمز"
+  ],
+  "sizes": [
+   "XL"
+  ],
+  "desc": "عالی",
+  "fabric": "",
+  "amazing": false
  }
 ]

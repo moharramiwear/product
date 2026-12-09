@@ -1,0 +1,21 @@
+# تنظیمات Cloudflare Worker — ربات پوشاک محرمی (نصب‌شده و فعال)
+
+name = "maharami-bot"
+main = "bot-worker.js"
+compatibility_date = "2024-09-01"
+
+# ─── KV namespace (فعال و متصل) ───
+[[kv_namespaces]]
+binding = "BOT_KV"
+id = "5898692fe47e434e8dd9406a7d65cd7c"
+
+# ─── توضیح متغیرها (همه به‌صورت Secret در داشبورد کلادفلر تنظیم شده‌اند) ───
+# BOT_TOKEN      توکن ربات تلگرام
+# GH_TOKEN       توکن گیت‌هاب (Contents: read & write)
+# GH_REPO        moharramiwear/product
+# SITE_URL       https://moharramiwear.github.io/product/
+# WEBHOOK_SECRET رشتهٔ تصادفی برای تأیید وبهوک تلگرام
+#
+# استقرار با خط فرمان:  cd worker && wrangler deploy
+# (پیش از آن: wrangler secret put BOT_TOKEN  و بقیهٔ متغیرها)
+# آدرس Worker مستقرشده: https://maharami-bot.moharramiwear2.workers.dev

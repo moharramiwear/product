@@ -776,5 +776,31 @@
   "desc": "بلوز بافت یقه‌استوانه‌ای — مشکی رگ‌باف",
   "fabric": "بافت",
   "amazing": false
+ },
+ {
+  "id": 54,
+  "cat": "blouse",
+  "name": "محصول جدید 1405/09/14",
+  "img": "images/p54.jpg",
+  "price": 0,
+  "old": 0,
+  "colors": [],
+  "sizes": [],
+  "desc": "",
+  "fabric": "",
+  "amazing": false
+ },
+ {
+  "id": 55,
+  "cat": "blouse",
+  "name": "محصول جدید 1405/09/17",
+  "img": "images/p55.jpg",
+  "price": 0,
+  "old": 0,
+  "colors": [],
+  "sizes": [],
+  "desc": "",
+  "fabric": "",
+  "amazing": false
  }
 ]

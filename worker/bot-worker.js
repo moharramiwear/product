@@ -49,15 +49,17 @@ const ADD_FIELDS = [
   ['photo', '🖼', 'عکس محصول', 'یک عکس از محصول بفرستید.\n(اگر عکس ندارید «⏭ رد کردن» را بزنید)', 'photo_or_skip'],
   ['name', '📝', 'نام محصول', 'مثال: <code>مانتو ترند کتی آستین‌بلند</code>\n\nنام محصول را بنویسید و بفرستید:', 'text'],
   ['cat', '🏷', 'دسته محصول', 'یکی از این‌ها را بنویسید:\n<code>مانتو</code> — <code>شلوار</code> — <code>بلوز</code> — <code>شال</code> — <code>دامن</code>\n\nیا «⏭ رد کردن» برای دستهٔ «سایر»', 'text_or_skip'],
-  ['price', '💰', 'قیمت عمده (تومان)', 'فقط عدد بفرستید، مثال: <code>890000</code>', 'number'],
-  ['old', '📉', 'قیمت قبل از تخفیف (تومان)', 'فقط عدد بفرستید یا «⏭ رد کردن» اگر تخفیف ندارد.', 'number_or_skip'],
+  ['price', '💰', 'قیمت عمده هر عدد (تومان)', 'قیمتِ هر عدد در خرید پک/عمده. فقط عدد، مثال: <code>890000</code>\n(0 = استعلامی)', 'number'],
+  ['single', '🛍', 'قیمت تکی (تومان)', 'اگر مشتری زیر حداقل سفارش (تکی) بخرد، قیمت هر عدد چقدر است؟\nفقط عدد بفرستید یا «⏭ رد کردن» اگر فروش تکی نداریم.', 'number_or_skip'],
+  ['old', '📉', 'قیمت قبل از تخفیف (تومان)', 'قیمتِ عمده قبل از تخفیف. فقط عدد بفرستید یا «⏭ رد کردن» اگر تخفیف ندارد.', 'number_or_skip'],
   ['colors', '🎨', 'رنگ‌بندی', 'رنگ‌ها را با علامت <code>-</code> جدا کنید، مثال:\n<code>قرمز - مشکی - کرم</code>\n\nیا «⏭ رد کردن»', 'text_or_skip'],
   ['sizes', '📏', 'سایزبندی', 'سایزها را با علامت <code>-</code> جدا کنید، مثال:\n<code>S - M - L - XL</code>\n\nیا «⏭ رد کردن»', 'text_or_skip'],
   ['fabric', '🧵', 'جنس پارچه', 'مثال: <code>کرپ ضد چروک</code>\n\nیا «⏭ رد کردن»', 'text_or_skip'],
+  ['pack', '📦', 'تعداد پک', 'هر بسته چندتایی است؟ فقط عدد بفرستید، مثال: <code>6</code>\n\nیا «⏭ رد کردن».', 'number_or_skip'],
   ['desc', '📖', 'توضیحات', 'توضیح کوتاه محصول را بنویسید یا «⏭ رد کردن»', 'text_or_skip'],
 ];
-const TOTAL_MANUAL = ADD_FIELDS.length;      // ۹ گام (با عکس)
-const TOTAL_DRAFT = ADD_FIELDS.length - 1;   // ۸ گام (عکس از کانال روبیکا)
+const TOTAL_MANUAL = ADD_FIELDS.length;      // ۱۱ گام (با عکس)
+const TOTAL_DRAFT = ADD_FIELDS.length - 1;   // ۱۰ گام (عکس از کانال روبیکا)
 
 function stepPrompt(i, dispNo, total) {
   const [, emoji, title, body] = ADD_FIELDS[i];
@@ -68,6 +70,8 @@ const EDIT_FIELDS = {
   photo:   ['🖼 عکس', 'photo'],
   name:    ['📝 نام', 'text'],
   price:   ['💰 قیمت عمده', 'number'],
+  single:  ['🛍 قیمت تکی', 'number'],
+  pack:    ['📦 تعداد پک', 'number'],
   old:     ['📉 قیمت قبل از تخفیف', 'number'],
   colors:  ['🎨 رنگ‌بندی', 'text'],
   sizes:   ['📏 سایزبندی', 'text'],
@@ -255,7 +259,9 @@ function catName(key) {
 
 function productSummary(p) {
   const lines = [`<b>${parseInt(p.id, 10)}) ${esc(p.name)}</b>`];
-  lines.push(p.price > 0 ? `💰 قیمت: ${fa(p.price)} تومان` : '💰 قیمت: استعلامی 📞');
+  lines.push(p.price > 0 ? `💰 قیمت عمده: ${fa(p.price)} تومان` : '💰 قیمت عمده: استعلامی 📞');
+  if (p.single > 0) lines.push(`🛍 قیمت تکی: ${fa(p.single)} تومان`);
+  if (p.pack > 0) lines.push(`📦 پک: ${fa(p.pack)} تایی`);
   if (p.old) lines.push(`📉 قیمت قبل: ${fa(p.old)} تومان`);
   if (p.colors && p.colors.length) lines.push(`🎨 رنگ‌ها: ${esc(p.colors.join('، '))}`);
   if (p.sizes && p.sizes.length) lines.push(`📏 سایزها: ${esc(p.sizes.join('، '))}`);
@@ -792,7 +798,9 @@ async function editAskValue(chatId, mid, env, st, field) {
   if (field === 'colors') hint = '\n\nمثال: <code>قرمز - مشکی - کرم</code>';
   else if (field === 'sizes') hint = '\n\nمثال: <code>S - M - L - XL</code>';
   else if (field === 'cat') hint = '\n\nیکی از: <code>مانتو، شلوار، بلوز، شال، دامن</code> (یا هر چیز دیگر = سایر)';
-  else if (ftype === 'number') hint = '\n\nفقط عدد بفرستید (یا «پاک» برای صفر شدن).';
+  else if (ftype === 'number') hint = field === 'single'
+    ? '\n\nفقط عدد بفرستید — باید از قیمت عمده بیشتر باشد (یا «پاک»).'
+    : '\n\nفقط عدد بفرستید (یا «پاک» برای صفر شدن).';
   else if (field === 'amazing') hint = '\n\nکدام؟ 👇';
   else if (field === 'photo') hint = '\n\nعکس جدید را بفرستید.';
   const markup = field === 'amazing' ? BTN_AMZ : BTN_CANCEL;
@@ -825,12 +833,17 @@ async function handleEditValue(chatId, msg, env, st) {
     if (text === 'پاک') p[field] = 0;
     else {
       const cleaned = toEnDigits(text).replace(/[,٬\s]/g, '');
-      // 0 فقط برای قیمت (استعلامی) مجاز است
-      const allowZero = field === 'price';
+      // 0 فقط برای قیمت‌ها (استعلامی) مجاز است
+      const allowZero = field === 'price' || field === 'single';
       if (!/^\d+$/.test(cleaned) || parseInt(cleaned, 10) < 0 || (!allowZero && parseInt(cleaned, 10) === 0)) {
         return send(chatId, '⚠️ فقط عدد مثبت بفرستید (یا «پاک» برای صفر شدن).', env);
       }
       p[field] = parseInt(cleaned, 10);
+      // قیمت تکی نباید ارزان‌تر از عمده باشد — وگرنه خرید تکی ارزان‌تر می‌شود!
+      if (field === 'single' && p.price > 0 && p.single <= p.price) {
+        p.single = 0;
+        return send(chatId, '⚠️ قیمت تکی باید از قیمت عمده بیشتر باشد. دوباره از ویرایش امتحان کنید.', env, { reply_markup: BTN_MAIN });
+      }
     }
   } else {
     if (!text) return send(chatId, '⚠️ لطفاً یک متن بفرستید.', env);
@@ -993,9 +1006,13 @@ async function handleAdd(chatId, msg, env) {
       if (!/^\d+$/.test(cleaned)) {
         return send(chatId, '⚠️ لطفاً فقط عدد بفرستید (مثال: <code>890000</code>).', env);
       }
-      // قیمت 0 = استعلامی (فقط برای فیلد قیمت؛ old باید مثبت باشد)
-      if (parseInt(cleaned, 10) < 0 || (parseInt(cleaned, 10) === 0 && stepKey !== 'price')) {
-        return send(chatId, '⚠️ قیمت باید عددی مثبت باشد (برای استعلام، قیمت را 0 بفرستید).', env);
+      // قیمت 0 = استعلامی (فقط برای قیمت‌ها؛ old/pack باید مثبت باشد)
+      if (parseInt(cleaned, 10) < 0 || (parseInt(cleaned, 10) === 0 && stepKey !== 'price' && stepKey !== 'single')) {
+        return send(chatId, '⚠️ قیمت باید عددی مثبت باشد (برای استعلام، 0 بفرستید).', env);
+      }
+      // قیمت تکی باید از عمده گران‌تر باشد (وگرنه خرید تکی ارزان‌تر می‌شود)
+      if (stepKey === 'single' && st.data.price > 0 && parseInt(cleaned, 10) <= st.data.price) {
+        return send(chatId, '⚠️ قیمت تکی باید از قیمت عمده (' + fa(st.data.price) + ') بیشتر باشد، یا «⏭ رد کردن».', env);
       }
       st.data[stepKey] = parseInt(cleaned, 10);
       stepDone = true;
@@ -1096,6 +1113,8 @@ async function finishAdd(chatId, mid, env, st) {
     name: data.name || 'محصول جدید',
     img,
     price,
+    single: data.single || 0,
+    pack: data.pack || 0,
     old: old && price && old > price ? old : 0,
     colors: data.colors || [],
     sizes: data.sizes || [],

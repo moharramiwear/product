@@ -784,5 +784,24 @@
   "desc": "",
   "fabric": "",
   "amazing": false
+ },
+ {
+  "id": 56,
+  "cat": "skirt",
+  "name": "محمدمهدی",
+  "img": "images/p56.jpg",
+  "price": 100000,
+  "single": 200000,
+  "pack": 6,
+  "old": 0,
+  "colors": [
+   "تک رنگ"
+  ],
+  "sizes": [
+   "فری سایز"
+  ],
+  "desc": "خخخخخخخ",
+  "fabric": "شانتون",
+  "amazing": false
  }
 ]

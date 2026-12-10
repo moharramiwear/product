@@ -1303,12 +1303,12 @@ function normP(p){
   };
 }
 function packFromDesc(desc){
-  const m=String(desc||'').match(/(?:پک|بسته)[^۰-۹0-9]*(\d+|۱۰|۱۱|۱۲|۶|۷|۸|۹|۴|۵|۲|۳)/);
+  const s=String(desc||'')
+    .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const m=s.match(/(?:پک|بسته)[^0-9]*(\d+)/);
   if(!m)return 0;
-  const fa={'۱':1,'۱':1,'٢':2,'۲':2,'٣':3,'۳':3,'٤':4,'۴':4,'٥':5,'۵':5,'٦':6,'۶':6,'٧':7,'۷':7,'٨':8,'۸':8,'٩':9,'۹':9,'۱۰':10,'۱۱':11,'۱۲':12};
-  const v=m[1];
-  if(fa[v]!==undefined)return fa[v];
-  return parseInt(v,10)||0;
+  return parseInt(m[1],10)||0;
 }
 function offPct(p){return p.old?Math.max(1,Math.round((1-p.price/p.old)*100)):0;}
 function cardHTML(p,i){

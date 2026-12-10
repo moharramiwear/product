@@ -36,24 +36,6 @@
   "amazing": false
  },
  {
-  "id": 3,
-  "cat": "blouse",
-  "name": "تیشرت سگک دار",
-  "img": "images/p3.jpg",
-  "price": 0,
-  "old": 0,
-  "colors": [
-   "6 رنگ"
-  ],
-  "sizes": [
-   "فری سایز",
-   "44"
-  ],
-  "desc": "پک: ۱۲ تایی",
-  "fabric": "ویسکوز ۱۰۰ درصد",
-  "amazing": false
- },
- {
   "id": 4,
   "cat": "blouse",
   "name": "تیشرت",
